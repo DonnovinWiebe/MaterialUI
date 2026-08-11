@@ -739,7 +739,7 @@ pub fn header<'a, Signal: Clone + 'a>(
                                 PaddingSizes::Small, {
                                     row![
                                         spacer(Orientations::Horizontal, Spacing::Medium),
-                                        icon(app.page_icon()),
+                                        icon(&app.page_icon()),
                                         spacer(Orientations::Horizontal, Spacing::Small),
                                         ui_string(app, app.page_name(), TextSizes::LargeHeading, MaterialColors::StrongText),
                                         spacer(Orientations::Horizontal, Spacing::Medium),
