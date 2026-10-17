@@ -486,6 +486,9 @@ pub enum MaterialThemes {
     Midnight,
     DarkForest,
 }
+impl Default for MaterialThemes {
+    fn default() -> MaterialThemes { MaterialThemes::Peach }
+}
 impl MaterialThemes {
     /// Gets the theme's name.
     #[must_use]
