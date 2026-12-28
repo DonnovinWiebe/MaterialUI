@@ -1,6 +1,7 @@
 use std::cmp::PartialEq;
 use iced::{Color, Theme};
 use iced::theme::Palette;
+use beachstone_core::materials::coloring::MaterialColor as BeachstoneColor;
 #[cfg(feature = "plotters")]
 use plotters::style::RGBAColor;
 
@@ -434,6 +435,41 @@ impl MaterialColors {
         let random_index_result = (0..colors.len()).choose(&mut rng);
         let random_index = random_index_result.unwrap_or(0);
         colors[random_index]
+    }
+
+    /// Converts a given `MaterialUI` color to its corresponding `Beachstone` color.
+    #[must_use]
+    pub fn into_beachstone(self) -> BeachstoneColor {
+        match self {
+            // theming
+            MaterialColors::Background => BeachstoneColor::Background,
+            MaterialColors::Card => BeachstoneColor::Card,
+            MaterialColors::CardContent => BeachstoneColor::CardContent,
+            MaterialColors::CardHollow => BeachstoneColor::CardHollow,
+            MaterialColors::CardHollowContent => BeachstoneColor::CardHollowContent,
+            MaterialColors::Unavailable => BeachstoneColor::Unavailable,
+            MaterialColors::StrongText => BeachstoneColor::StrongText,
+            MaterialColors::MediumText => BeachstoneColor::MediumText,
+            MaterialColors::WeakText => BeachstoneColor::WeakText,
+            
+            // standard colors
+            MaterialColors::Crimson => BeachstoneColor::Crimson,
+            MaterialColors::Salmon => BeachstoneColor::Salmon,
+            MaterialColors::Amber => BeachstoneColor::Amber,
+            MaterialColors::Citrus => BeachstoneColor::Citrus,
+            MaterialColors::Fern => BeachstoneColor::Fern,
+            MaterialColors::Sage => BeachstoneColor::Sage,
+            MaterialColors::Mint => BeachstoneColor::Mint,
+            MaterialColors::Teal => BeachstoneColor::Teal,
+            MaterialColors::Aqua => BeachstoneColor::Aqua,
+            MaterialColors::Sky => BeachstoneColor::Sky,
+            MaterialColors::Cobalt => BeachstoneColor::Cobalt,
+            MaterialColors::Iris => BeachstoneColor::Iris,
+            MaterialColors::Lavender => BeachstoneColor::Lavender,
+            MaterialColors::Plum => BeachstoneColor::Plum,
+            MaterialColors::Orchid => BeachstoneColor::Orchid,
+            MaterialColors::Rose => BeachstoneColor::Rose,
+        }
     }
     
     
